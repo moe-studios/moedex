@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -45,10 +46,11 @@ const val ViewerResultKey = "viewer_index"
 
 @Composable
 fun MoedexNavHost(nav: NavHostController = rememberNavController()) {
+    val navigator = remember(nav) { nav.navigatorProvider.getNavigator(ComposeNavigator::class.java) }
     NavHost(nav, startDestination = BrowseRoute()) {
         composable<BrowseRoute> { entry ->
-            // Read once, while this screen is on top: later the next screen's answer would show here.
-            val canGoBack = remember(entry) { nav.previousBackStackEntry != null }
+            // This entry may be composed while another screen is on top.
+            val canGoBack = remember(entry) { navigator.backStack.value.firstOrNull()?.id != entry.id }
             BrowseScreen(
                 resultHandle = entry.savedStateHandle,
                 canGoBack = canGoBack,
