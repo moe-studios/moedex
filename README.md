@@ -11,7 +11,6 @@ comments, favorite, vote and save, across as many sites as you like.
 | Moebooru | ✓ | ✓ | ✓ | ✓ | read & write | ✓ | ✓ | | username + password (kept as its salted hash) |
 | Shimmie2 | ✓ | ✓ | `artist:` style tags | | | | | | — |
 | Szurubooru | ✓ | ✓ | ✓ | ✓ | read & write | ✓ | ✓ | ✓ | username + token or password (traded for a token) |
-| Moekura | ✓ | ✓ | ✓ | ✓ | read & write | ✓ | ✓ | ✓ | API key (`mka_…`) |
 
 Gelbooru, Moebooru and Shimmie2 have no API for the features left blank.
 
@@ -31,7 +30,7 @@ Gelbooru, Moebooru and Shimmie2 have no API for the features left blank.
   favorites and votes, saving to Pictures/Moedex or Movies/Moedex, sharing.
 - **Filters**: hide ratings and blacklist tags on the device, with
   Danbooru's blacklist syntax (`tag -other rating:e`, one rule a line).
-- **Look**: Moekura's palette (link blue, blue-black dark mode) with
+- **Look**: a flat palette (link blue, blue-black dark mode) with
   optional wallpaper colours on Android 12+.
 
 ## Building
@@ -62,9 +61,8 @@ when asked:
 MOEDEX_LIVE=1 ./gradlew testDebugUnitTest --tests '*LiveSitesTest*'
 ```
 
-Moekura and Szurubooru have no public instance; point the test at your own
-with `MOEDEX_MOEKURA_URL` (and `MOEDEX_MOEKURA_KEY`), and `MOEDEX_SZURU_URL`
-(with `MOEDEX_SZURU_USER` and `MOEDEX_SZURU_PASSWORD`). With a login, these
+Szurubooru has no public instance; point the test at your own with
+`MOEDEX_SZURU_URL` (with `MOEDEX_SZURU_USER` and `MOEDEX_SZURU_PASSWORD`). With a login, these
 also favorite, vote and comment, so use a test account.
 
 ## Self-hosted sites

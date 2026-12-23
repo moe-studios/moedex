@@ -224,39 +224,4 @@ class ParsersTest {
         assertEquals("""a\:b\\c""", SzurubooruClient.escape("""a:b\c"""))
     }
 
-    @Test
-    fun moekuraPostPicksAThumbnailAndSample() {
-        val post = MoekuraClient.parsePost(
-            obj(
-                """
-                {"id":7,"rating":"q","status":"pending","locks":[],"source":"","description":"","parent_id":3,"score":5,
-                 "fav_count":1,"comment_count":2,"note_count":1,"uploader":"some_one","created_at":"2026-10-01T10:00:00Z",
-                 "tags":[{"name":"cat","category":"general"},{"name":"alice","category":"artist"},{"name":"wip","category":"progress"}],
-                 "file":{"url":"https://b.example/files/a.png","media_type":"png","width":2000,"height":1000,"size":1234,
-                   "frames":1,"has_audio":false,"sha256":"00","md5":"11","processed":true},
-                 "variants":[{"kind":"thumb-150","url":"https://b.example/t150.webp","format":"webp","width":150,"height":75,"size":1},
-                   {"kind":"thumb-360","url":"https://b.example/t360.webp","format":"webp","width":360,"height":180,"size":1},
-                   {"kind":"thumb-720","url":"https://b.example/t720.webp","format":"webp","width":720,"height":360,"size":1},
-                   {"kind":"sample","url":"https://b.example/sample.jpg","format":"jpeg","width":1500,"height":750,"size":1}]}
-                """,
-            ),
-        )!!
-        assertEquals("https://b.example/t360.webp", post.previewUrl)
-        assertEquals("https://b.example/sample.jpg", post.sampleUrl)
-        assertEquals(PostStatus.Pending, post.status)
-        assertEquals(Rating.Questionable, post.rating)
-        assertEquals(3L, post.parentId)
-        assertEquals("some one", post.uploader)
-        assertEquals(TagCategory.Other, post.tags.single { it.name == "wip" }.category)
-        assertEquals(true, post.hasNotes)
-    }
-
-    @Test
-    fun moekuraAnimatedWebpIsAnimated() {
-        val post = MoekuraClient.parsePost(
-            obj("""{"id":8,"rating":"g","status":"active","tags":[],"variants":[],"file":{"url":"https://b/x.webp","media_type":"webp","width":1,"height":1,"frames":12}}"""),
-        )!!
-        assertEquals(MediaKind.Animated, post.kind)
-        assertEquals("https://b/x.webp", post.displayUrl(preferOriginal = false))
-    }
 }

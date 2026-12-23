@@ -47,12 +47,6 @@ enum class Engine(
         usernameLabel = "Username",
         secretLabel = "Password or token",
         loginHelp = "Give a login token, or your password and Moedex will make a token named “Moedex” and keep only that.",
-    ),
-    Moekura(
-        label = "Moekura",
-        usernameLabel = null,
-        secretLabel = "API key",
-        loginHelp = "Make a key under Settings → API keys (it starts with mka_). Moedex learns your name from it.",
     );
 
     val takesLogin: Boolean get() = secretLabel != null
@@ -74,7 +68,6 @@ data class Site(
     val isLoggedIn: Boolean
         get() = when (engine) {
             Engine.Gelbooru -> secret.isNotBlank() && userId.isNotBlank()
-            Engine.Moekura -> secret.isNotBlank()
             Engine.Shimmie2 -> false
             else -> secret.isNotBlank() && username.isNotBlank()
         }

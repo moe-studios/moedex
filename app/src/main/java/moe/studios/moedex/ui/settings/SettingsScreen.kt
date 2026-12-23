@@ -170,7 +170,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             Hint("Saved posts go to Pictures/Moedex, videos to Movies/Moedex.")
 
             Section("About")
-            Action("Moedex ${BuildConfig.VERSION_NAME}", "A booru client for Danbooru, Gelbooru, Moebooru, Shimmie2, Szurubooru and Moekura.") {}
+            Action("Moedex ${BuildConfig.VERSION_NAME}", "A booru client for Danbooru, Gelbooru, Moebooru, Shimmie2 and Szurubooru.") {}
         }
     }
 }

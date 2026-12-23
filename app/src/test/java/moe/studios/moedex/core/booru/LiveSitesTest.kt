@@ -13,9 +13,8 @@ import org.junit.Test
 
 /**
  * Talks to real sites, so it only runs when asked: `MOEDEX_LIVE=1 ./gradlew testDebugUnitTest`.
- * Moekura and Szurubooru have no public instance; point these at your own with
- * MOEDEX_MOEKURA_URL (and MOEDEX_MOEKURA_KEY) and MOEDEX_SZURU_URL (and MOEDEX_SZURU_USER and
- * MOEDEX_SZURU_PASSWORD).
+ * Szurubooru has no public instance; point this at your own with MOEDEX_SZURU_URL (and
+ * MOEDEX_SZURU_USER and MOEDEX_SZURU_PASSWORD).
  */
 class LiveSitesTest {
 
@@ -70,27 +69,6 @@ class LiveSitesTest {
 
     @Test
     fun shimmie() = exercise(client(Engine.Shimmie2, "https://shimmie.shishnet.org"), "", "a")
-
-    @Test
-    fun moekura() {
-        val url = System.getenv("MOEDEX_MOEKURA_URL")
-        assumeTrue("Set MOEDEX_MOEKURA_URL", url != null)
-        val key = System.getenv("MOEDEX_MOEKURA_KEY").orEmpty()
-        val site = runBlocking {
-            val base = client(Engine.Moekura, url!!)
-            if (key.isEmpty()) base.site else base.prepareLogin("", key, "")
-        }
-        val client = BooruClient.create(site, http)
-        exercise(client, "", "cat")
-        if (key.isNotEmpty()) runBlocking {
-            val post = client.posts("", null, 1).posts.single()
-            assertEquals(true, client.setFavorite(post, true).favorited)
-            assertEquals(true, client.reactions(post)?.favorited)
-            assertEquals(false, client.setFavorite(post, false).favorited)
-            assertEquals(1, client.vote(post, 1).vote)
-            assertEquals(0, client.vote(post, 0).vote)
-        }
-    }
 
     @Test
     fun szurubooru() {

@@ -183,7 +183,6 @@ fun engineTint(engine: Engine): Color {
         Engine.Moebooru -> colors.artist
         Engine.Shimmie2 -> colors.meta
         Engine.Szurubooru -> colors.copyright
-        Engine.Moekura -> MaterialTheme.colorScheme.primary
     }
 }
 

@@ -533,7 +533,7 @@ private fun Welcome(padding: PaddingValues, onPreset: (SitePreset) -> Unit, onOt
             Text("Add a booru to start", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(6.dp))
             Text(
-                "Moedex speaks Danbooru, Gelbooru, Moebooru, Shimmie2, Szurubooru and Moekura. " +
+                "Moedex speaks Danbooru, Gelbooru, Moebooru, Shimmie2 and Szurubooru. " +
                     "Pick a public site, or add your own by its address.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

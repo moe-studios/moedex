@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.jsonArray
 import moe.studios.moedex.core.model.Site
 import moe.studios.moedex.core.net.lenientJson
 
@@ -30,8 +31,12 @@ class SitesRepository(private val store: DataStore<Preferences>, scope: Coroutin
     val state: StateFlow<State?> = store.data.map { p -> State(decode(p), p[activeKey]) }
         .stateIn(scope, SharingStarted.Eagerly, null)
 
-    private fun decode(p: Preferences): List<Site> =
-        p[sitesKey]?.let { runCatching { lenientJson.decodeFromString(serializer, it) }.getOrNull() }.orEmpty()
+    /** Skips entries that no longer decode (an engine Moedex dropped, say) instead of losing every site. */
+    private fun decode(p: Preferences): List<Site> {
+        val raw = p[sitesKey] ?: return emptyList()
+        val entries = runCatching { lenientJson.parseToJsonElement(raw).jsonArray }.getOrNull() ?: return emptyList()
+        return entries.mapNotNull { runCatching { lenientJson.decodeFromJsonElement(Site.serializer(), it) }.getOrNull() }
+    }
 
     suspend fun save(site: Site, makeActive: Boolean = false) {
         store.edit { p ->

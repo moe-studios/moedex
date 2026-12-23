@@ -139,55 +139,9 @@ class ClientsTest {
     }
 
     @Test
-    fun moekuraUsesBearerKeysAndCursors() = runBlocking {
-        server.enqueue(
-            json(
-                """{"posts":[{"id":5,"rating":"g","status":"active","tags":[],"variants":[],
-                "file":{"url":"https://b/x.png","media_type":"png","width":1,"height":1}}],
-                "count":{"value":1,"accuracy":"exact"},"next_page":"b5"}""",
-            ),
-        )
-        val client = MoekuraClient(site(Engine.Moekura, "alice", "mka_secret"), http)
-        val page = client.posts("cat", null, 20)
-        assertEquals("b5", page.next)
-        val request = server.takeRequest()
-        assertEquals("/api/v1/posts", request.url.encodedPath)
-        assertEquals("Bearer mka_secret", request.headers["Authorization"])
-    }
-
-    @Test
-    fun moekuraVotesWithJson() = runBlocking {
-        server.enqueue(json("""{"fav_count":1,"favorited":false,"score":4,"vote":1}"""))
-        val client = MoekuraClient(site(Engine.Moekura, "alice", "mka_secret"), http)
-        val post = MoekuraClient.parsePost(kotlinx.serialization.json.Json.parseToJsonElement("""{"id":5,"tags":[],"variants":[]}""") as kotlinx.serialization.json.JsonObject)!!
-        val reactions = client.vote(post, 1)
-        assertEquals(4, reactions.score)
-        assertEquals(1, reactions.vote)
-        val request = server.takeRequest()
-        assertEquals("PUT", request.method)
-        assertEquals("/api/v1/posts/5/vote", request.url.encodedPath)
-        assertEquals("""{"score":1}""", request.body?.utf8())
-    }
-
-    @Test
-    fun moekuraLearnsTheNameFromTheKey() = runBlocking {
-        server.enqueue(json("""{"name":"alice","role":"Member","permissions":[],"is_bot":false}"""))
-        val client = MoekuraClient(site(Engine.Moekura), http)
-        val prepared = client.prepareLogin("", "mka_new", "")
-        assertEquals("alice", prepared.username)
-        assertEquals("ordfav:alice", MoekuraClient(prepared, http).favoritesQuery())
-    }
-
-    @Test
-    fun detectorRecognisesMoekuraBeforeDanbooru() = runBlocking {
-        server.enqueue(json("""{"posts":[],"count":{"value":0,"accuracy":"exact"}}"""))
-        assertEquals(Engine.Moekura, EngineDetector(http).detect(server.url("/").toString()))
-    }
-
-    @Test
     fun detectorFallsThroughToShimmie() = runBlocking {
-        // Moekura, Szurubooru, Danbooru, Moebooru and Gelbooru probes all miss.
-        repeat(5) { server.enqueue(MockResponse.Builder().code(404).body("<html>nope</html>").build()) }
+        // Szurubooru, Danbooru, Moebooru and Gelbooru probes all miss.
+        repeat(4) { server.enqueue(MockResponse.Builder().code(404).body("<html>nope</html>").build()) }
         server.enqueue(MockResponse.Builder().body("<posts count='0' offset='0'></posts>").build())
         assertEquals(Engine.Shimmie2, EngineDetector(http).detect(server.url("/").toString()))
     }

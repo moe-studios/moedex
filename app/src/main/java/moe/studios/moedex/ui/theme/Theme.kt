@@ -20,7 +20,7 @@ import moe.studios.moedex.core.model.PostStatus
 import moe.studios.moedex.core.model.TagCategory
 import moe.studios.moedex.data.ThemeMode
 
-// Moekura's palette: page white or deep blue-black, flat link blue, hairlines.
+// Palette: page white or deep blue-black, flat link blue, hairlines.
 
 private val LightColors = lightColorScheme(
     primary = Color(0xFF0062CC),

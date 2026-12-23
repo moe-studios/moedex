@@ -19,10 +19,6 @@ class EngineDetector(http: Http) {
     private class Probe(val engine: Engine, val path: String, val accepts: (status: Int?, body: String) -> Boolean)
 
     private val probes = listOf(
-        // Moekura answers Danbooru's API too, so it goes first.
-        Probe(Engine.Moekura, "api/v1/posts?limit=1") { _, body ->
-            json(body).asObject()?.let { it.containsKey("posts") && it.containsKey("count") } == true
-        },
         Probe(Engine.Szurubooru, "api/info") { _, body ->
             json(body).asObject()?.containsKey("postCount") == true
         },

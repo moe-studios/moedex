@@ -87,7 +87,6 @@ interface BooruClient {
             Engine.Moebooru -> MoebooruClient(site, http)
             Engine.Shimmie2 -> ShimmieClient(site, http)
             Engine.Szurubooru -> SzurubooruClient(site, http)
-            Engine.Moekura -> MoekuraClient(site, http)
         }
     }
 }
